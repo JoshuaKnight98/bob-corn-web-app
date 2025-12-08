@@ -1,9 +1,9 @@
 export const accounts = [
     {
         id: 1,
-        username: "juan.gonzalez",
-        password: "password123",
-        name: "Juan González",
+        username: "josue.lopez",
+        password: "123456",
+        name: "Josue Lopez",
         pic: "https://randomuser.me/api/portraits/men/45.jpg"
     },
     {

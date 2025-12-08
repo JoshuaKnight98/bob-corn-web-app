@@ -9,12 +9,12 @@ export const AuthController = {
             const account = accounts.find(account => account.username === username && account.password === password);
 
             if(!account) {
-                return response.status(401).json({ message: "Invalid credentials" });
+                return response.status(401).json({ message: "Credenciales invalidas" });
             }
 
             response.json({ message: "Login successful", account });
         } catch (error) {
-            response.status(400).json({ message: "Invalid request", error });
+            response.status(400).json({ message: "Error", error });
         }
     }
 }

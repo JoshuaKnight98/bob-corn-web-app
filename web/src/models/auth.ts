@@ -1,0 +1,6 @@
+import z from "zod";
+
+export const authSchema = z.object({
+    username: z.string().min(1, "Usuario es requerido."),
+    password: z.string().min(1, "Contraseña es requerida."),
+})
