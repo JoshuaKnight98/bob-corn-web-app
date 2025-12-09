@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Login from '../pages/Login.vue'
 import Store from '../pages/Store.vue'
+import Error from '../pages/Error.vue'
 import { useUserStore } from '../stores/user';
 
 
@@ -27,7 +28,12 @@ const router = createRouter({
                     next({ name: 'Login' });
                 }
             }
-        }
+        },
+        {
+            path: '/:pathMatch(.*)*',
+            name: 'Error',
+            component: Error,
+        },
     ]
 })
 
