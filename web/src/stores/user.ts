@@ -19,6 +19,6 @@ export const useUserStore = defineStore('user', {
       this.isLoggedIn = false;
       this.idClient = 0;
       this.pic = ''
-    }
+    },
   }
 });

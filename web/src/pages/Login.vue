@@ -2,10 +2,11 @@
 import { Eye, EyeClosed } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { authSchema } from '../models/auth';
-import { Auth } from '../services/atuh.service';
+import { Auth } from '../services/auth.service';
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import { useUserStore } from '../stores/user';
+import { useRouter } from 'vue-router/dist/vue-router.mjs';
 
 const showPassword = ref(false)
 
@@ -19,6 +20,8 @@ const isLoading = ref(false);
 
 const userStore = useUserStore();
 
+const router = useRouter()
+
 const handleSubmit = () => {
     if(isLoading.value) return;
     isLoading.value = true;
@@ -28,24 +31,22 @@ const handleSubmit = () => {
 
     if (!result.success) {
         refError.value = result.error.flatten().fieldErrors
-
-        console.log(`🚀 ~ handleSubmit ~ refErrors:`, refError.value)
         isLoading.value = false;
         return;
     }
 
     Auth(result.data).then((response) => {
-
-        console.log(`🚀 ~ handleSubmit ~ response:`, response)
         
-        userStore.login(response.data.account.name, response.data.account.idClient, response.data.account.pic);
+        userStore.login(response.data.account.name, response.data.account.id, response.data.account.pic);
+        
         toast(`Exito. Credenciales correctas.`, {
             "theme": "light",
             "type": "success",
             "dangerouslyHTMLString": true
         }); 
 
-        console.log(userStore.name)
+        router.replace({ name: 'Store' });
+
     }).catch((error) => {
         toast(`Error. ${error.response.data.message}`, {
             "theme": "light",
@@ -61,7 +62,7 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <div class="w-full h-full flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JhbmphfGVufDB8fDB8fHww')] bg-cover">
+  <div class="w-full h-full flex items-center justify-center">
     <div class="w-[340px] bg-[#F5D98CFF] rounded-lg flex-col items-center justify-start text-left p-4">
       <h1 class="text-2xl font-bold text-nowrap text-center text-gray-800">Iniciar sesión</h1>
 

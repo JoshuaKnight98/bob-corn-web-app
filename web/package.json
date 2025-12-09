@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "axios": "^1.13.2",
+    "dayjs": "^1.11.19",
     "lucide-vue-next": "^0.556.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.24",
+    "vue-router": "^4.6.3",
     "vue3-toastify": "^0.2.8",
     "zod": "^4.1.13"
   },
